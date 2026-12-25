@@ -1,0 +1,6 @@
+{
+  "name": "Aurevon",
+  "description": "Digital Portfolio cá nhân của Nguyễn Bảo Linh (QHX 16, MSSV 26032326, VNU-USSH) — Học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
