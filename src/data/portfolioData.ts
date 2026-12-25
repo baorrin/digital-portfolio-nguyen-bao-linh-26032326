@@ -219,14 +219,24 @@ export const BAI2_DATA = {
   ] as AcademicSourceRow[],
   summaryComment:
     'Các nguồn có độ tin cậy và khả năng kiểm chứng cao (đặc biệt Pascoe et al., 2020 và WHO, 2022 đạt 4,8/5). Các tài liệu kinh điển (Lazarus & Folkman, 1984; Cohen et al., 1983) tuy điểm cập nhật thấp nhưng vẫn có giá trị nền tảng về lý thuyết và thang đo. Khi vận dụng vào bối cảnh Việt Nam cần lưu ý sự khác biệt về quốc gia và cỡ mẫu.',
+  evidenceCaption:
+    'Minh chứng danh mục 12 nguồn chuẩn Harvard (Phần 1 & Phần 2 — trích từ Báo cáo thực hành bài 2.docx)',
   evidenceImages: [
     {
-      fileName: 'bai2_bang_12_nguon_harvard.png',
-      src: null,
-      title: 'Ảnh chụp bổ sung: Bảng 12 nguồn chuẩn Harvard (tùy chọn)',
-      caption: 'Bảng đầy đủ 12 nguồn tài liệu đã được trình bày trực tiếp phía trên. Bạn có thể tải thêm ảnh chụp màn hình danh mục trích dẫn Harvard Style tại đây.',
-      alt: 'Ảnh minh chứng bảng 12 nguồn tài liệu học thuật chuẩn Harvard Style trong Bài 2',
-      aspect: '16:10',
+      fileName: 'bai2_bang_12_nguon_harvard_1.jpg',
+      src: '/images/bai2_bang_12_nguon_harvard_1.jpg',
+      title: 'Danh mục 12 nguồn chuẩn Harvard — Phần 1',
+      caption: 'Minh chứng danh mục 12 nguồn chuẩn Harvard (Phần 1 — trích từ Báo cáo thực hành bài 2.docx).',
+      alt: 'Minh chứng danh mục tham khảo Harvard Style — Phần 1 (Bayram & Bilgel 2008 đến Eisenberg et al. 2007)',
+      aspect: 'auto',
+    },
+    {
+      fileName: 'bai2_bang_12_nguon_harvard_2.jpg',
+      src: '/images/bai2_bang_12_nguon_harvard_2.jpg',
+      title: 'Danh mục 12 nguồn chuẩn Harvard — Phần 2',
+      caption: 'Minh chứng danh mục 12 nguồn chuẩn Harvard (Phần 2 — trích từ Báo cáo thực hành bài 2.docx).',
+      alt: 'Minh chứng danh mục tham khảo Harvard Style — Phần 2 (Eisenberg et al. 2007 đến WHO 2022)',
+      aspect: 'auto',
     },
   ] as EvidenceImageItem[],
 };
@@ -288,14 +298,16 @@ export const BAI3_DATA = {
     'ĐỊNH DẠNG',
     'TIÊU CHÍ ĐÁNH GIÁ',
   ],
+  evidenceCaption:
+    'Bảng so sánh kết quả 3 cấp độ Prompt & Bảng đánh giá định lượng (thang 1–5)',
   evidenceImages: [
     {
-      fileName: 'bai3_bang_3_cap_do_prompt.png',
-      src: null,
-      title: 'Ảnh chụp bổ sung: Bảng 3 cấp độ Prompt & đánh giá định lượng (tùy chọn)',
-      caption: 'Hai bảng so sánh và đánh giá định lượng (thang 1–5) đã được trình bày trực tiếp phía trên. Bạn có thể tải thêm ảnh chụp màn hình thử nghiệm Prompt trên ChatGPT tại đây.',
-      alt: 'Ảnh minh chứng so sánh 3 cấp độ Prompt và đánh giá định lượng trong Bài 3',
-      aspect: '16:10',
+      fileName: 'bai3_bang_3_cap_do_prompt.jpg',
+      src: '/images/bai3_bang_3_cap_do_prompt.jpg',
+      title: 'Bảng so sánh kết quả 3 cấp độ Prompt & Bảng đánh giá định lượng',
+      caption: 'Bảng so sánh kết quả 3 cấp độ Prompt & Bảng đánh giá định lượng (thang 1–5)',
+      alt: 'Bảng so sánh kết quả 3 cấp độ Prompt (Cơ bản, Cải tiến, Nâng cao) và Bảng đánh giá định lượng thang điểm 1–5',
+      aspect: 'auto',
     },
   ] as EvidenceImageItem[],
 };

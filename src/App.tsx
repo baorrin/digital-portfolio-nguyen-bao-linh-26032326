@@ -208,9 +208,9 @@ export default function App() {
       case 'bai-1':
         return <Bai1View {...evidenceControls} />;
       case 'bai-2':
-        return <Bai2View {...evidenceControls} />;
+        return <Bai2View />;
       case 'bai-3':
-        return <Bai3View {...evidenceControls} />;
+        return <Bai3View />;
       case 'bai-4':
         return <Bai4View {...evidenceControls} />;
       case 'bai-5':

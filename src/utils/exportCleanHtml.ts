@@ -83,8 +83,8 @@ export async function downloadCleanHtmlPortfolio(
     await Promise.all([
       portraitSrc ? toDataUrl(portraitSrc) : Promise.resolve(null),
       resolveImages(BAI1_DATA.evidenceImages, evidenceOverrides),
-      resolveImages(BAI2_DATA.evidenceImages, evidenceOverrides),
-      resolveImages(BAI3_DATA.evidenceImages, evidenceOverrides),
+      resolveImages(BAI2_DATA.evidenceImages, {}),
+      resolveImages(BAI3_DATA.evidenceImages, {}),
       resolveImages(BAI4_DATA.evidenceImages, evidenceOverrides),
       resolveImages(BAI5_DATA.evidenceImages, evidenceOverrides),
       resolveImages(BAI6_DATA.evidenceImages, evidenceOverrides),
@@ -333,7 +333,17 @@ export async function downloadCleanHtmlPortfolio(
         <div class="callout-label">Nhận xét tổng hợp</div>
         <p style="margin:0">${escapeHtml(BAI2_DATA.summaryComment)}</p>
       </div>
-      ${bai2Imgs.length ? `<h3>Hình ảnh minh chứng bổ sung</h3>${renderFigures(bai2Imgs, true)}` : ''}
+      ${
+        bai2Imgs.length
+          ? `<h3>Hình ảnh minh chứng (Bảng 12 nguồn chuẩn Harvard)</h3>
+      <figure style="margin-top:12px;">
+        <div style="border:1px solid #d4d4d8;border-radius:8px;overflow:hidden;background:#ffffff;padding:8px;">
+          ${bai2Imgs.map((img) => `<img src="${img.src}" alt="${escapeHtml(img.alt)}" style="width:100%;height:auto;display:block;border:none;" />`).join('')}
+        </div>
+        <figcaption>${escapeHtml(BAI2_DATA.evidenceCaption)}</figcaption>
+      </figure>`
+          : ''
+      }
     </section>
 
     <section id="bai-3" class="chapter">
@@ -394,7 +404,17 @@ export async function downloadCleanHtmlPortfolio(
         <div class="callout-label">Công thức viết Prompt hiệu quả rút ra từ thực nghiệm</div>
         <p style="margin:0; font-family: ui-monospace, monospace;"><strong>PROMPT = ${escapeHtml(BAI3_DATA.formulaParts.join(' + '))}</strong></p>
       </div>
-      ${bai3Imgs.length ? `<h3>Hình ảnh minh chứng bổ sung</h3>${renderFigures(bai3Imgs, true)}` : ''}
+      ${
+        bai3Imgs.length
+          ? `<h3>Hình ảnh minh chứng (Bảng 3 cấp độ Prompt &amp; đánh giá định lượng)</h3>
+      <figure style="margin-top:12px;">
+        <div style="border:1px solid #d4d4d8;border-radius:8px;overflow:hidden;background:#ffffff;padding:12px;">
+          ${bai3Imgs.map((img) => `<img src="${img.src}" alt="${escapeHtml(img.alt)}" style="width:100%;height:auto;display:block;border:none;" />`).join('')}
+        </div>
+        <figcaption>${escapeHtml(BAI3_DATA.evidenceCaption)}</figcaption>
+      </figure>`
+          : ''
+      }
     </section>
 
     <section id="bai-4" class="chapter">

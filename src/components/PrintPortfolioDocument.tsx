@@ -34,8 +34,12 @@ export function PrintPortfolioDocument({
   evidenceOverrides,
 }: PrintPortfolioDocumentProps) {
   const bai1Imgs = resolveImages(BAI1_DATA.evidenceImages, evidenceOverrides);
-  const bai2Imgs = resolveImages(BAI2_DATA.evidenceImages, evidenceOverrides);
-  const bai3Imgs = resolveImages(BAI3_DATA.evidenceImages, evidenceOverrides);
+  const bai2Imgs = BAI2_DATA.evidenceImages.filter(
+    (img): img is EvidenceImageItem & { src: string } => Boolean(img.src)
+  );
+  const bai3Imgs = BAI3_DATA.evidenceImages.filter(
+    (img): img is EvidenceImageItem & { src: string } => Boolean(img.src)
+  );
   const bai4Imgs = resolveImages(BAI4_DATA.evidenceImages, evidenceOverrides);
   const bai5Imgs = resolveImages(BAI5_DATA.evidenceImages, evidenceOverrides);
   const bai6Imgs = resolveImages(BAI6_DATA.evidenceImages, evidenceOverrides);
@@ -235,18 +239,22 @@ export function PrintPortfolioDocument({
         </div>
 
         {bai2Imgs.length > 0 && (
-          <div>
-            <h3 className="font-semibold text-sm mb-2">Hình ảnh minh chứng bổ sung</h3>
-            {bai2Imgs.map((img) => (
-              <figure key={img.fileName} className="print-avoid-break max-w-2xl">
-                <img src={img.src} alt={img.alt} className="w-full object-contain border border-neutral-300" />
-                <figcaption className="mt-1 text-[11px] text-neutral-600">
-                  <strong className="text-black block">{img.title}</strong>
-                  {img.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <figure className="print-avoid-break space-y-2">
+            <h3 className="font-semibold text-sm">Hình ảnh minh chứng (Bảng 12 nguồn chuẩn Harvard)</h3>
+            <div className="flex flex-col border border-neutral-300 bg-white">
+              {bai2Imgs.map((img) => (
+                <img
+                  key={img.fileName}
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-auto object-contain block"
+                />
+              ))}
+            </div>
+            <figcaption className="text-[11px] text-neutral-700">
+              {BAI2_DATA.evidenceCaption}
+            </figcaption>
+          </figure>
         )}
       </section>
 
@@ -323,18 +331,24 @@ export function PrintPortfolioDocument({
         </div>
 
         {bai3Imgs.length > 0 && (
-          <div>
-            <h3 className="font-semibold text-sm mb-2">Hình ảnh minh chứng bổ sung</h3>
-            {bai3Imgs.map((img) => (
-              <figure key={img.fileName} className="print-avoid-break max-w-2xl">
-                <img src={img.src} alt={img.alt} className="w-full object-contain border border-neutral-300" />
-                <figcaption className="mt-1 text-[11px] text-neutral-600">
-                  <strong className="text-black block">{img.title}</strong>
-                  {img.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <figure className="print-avoid-break space-y-2">
+            <h3 className="font-semibold text-sm">
+              Hình ảnh minh chứng (Bảng 3 cấp độ Prompt &amp; đánh giá định lượng)
+            </h3>
+            <div className="border border-neutral-300 bg-white p-2">
+              {bai3Imgs.map((img) => (
+                <img
+                  key={img.fileName}
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-auto object-contain block"
+                />
+              ))}
+            </div>
+            <figcaption className="text-[11px] text-neutral-700">
+              {BAI3_DATA.evidenceCaption}
+            </figcaption>
+          </figure>
         )}
       </section>
 

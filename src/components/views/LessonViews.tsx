@@ -9,6 +9,7 @@ import {
   EvidenceImageItem,
 } from '../../data/portfolioData';
 import { EvidenceSlot } from '../EvidenceSlot';
+import { StaticEvidenceFigure } from '../StaticEvidenceFigure';
 
 export interface EvidenceControlProps {
   overrides: Record<string, string | null>;
@@ -189,7 +190,7 @@ export function Bai1View(props: EvidenceControlProps) {
 /* -------------------------------------------------------------------------- */
 /*                                    BÀI 2                                   */
 /* -------------------------------------------------------------------------- */
-export function Bai2View(props: EvidenceControlProps) {
+export function Bai2View() {
   const [selectedType, setSelectedType] = useState<string>('Tất cả');
   const [sortBy, setSortBy] = useState<'stt' | 'tb-desc' | 'tb-asc'>('stt');
 
@@ -345,14 +346,21 @@ export function Bai2View(props: EvidenceControlProps) {
         </div>
       </section>
 
-      {/* Ảnh minh chứng bổ sung (tùy chọn) */}
+      {/* Minh chứng danh mục 12 nguồn chuẩn Harvard (cố định) */}
       <section className="space-y-6 pt-10 border-t border-white/10">
         <h3 className="font-instrument text-3xl text-white">
           Hình ảnh minh chứng (Bảng 12 nguồn chuẩn Harvard)
         </h3>
-        <div className="max-w-2xl">
-          {BAI2_DATA.evidenceImages.map((img) => renderEvidenceSlot(img, props))}
-        </div>
+        <StaticEvidenceFigure
+          images={BAI2_DATA.evidenceImages.map((img) => ({
+            src: img.src ?? '',
+            alt: img.alt,
+          }))}
+          caption={BAI2_DATA.evidenceCaption}
+          lightCard
+          stackedSeamless
+          maxWidthClass="max-w-4xl"
+        />
       </section>
     </div>
   );
@@ -361,7 +369,7 @@ export function Bai2View(props: EvidenceControlProps) {
 /* -------------------------------------------------------------------------- */
 /*                                    BÀI 3                                   */
 /* -------------------------------------------------------------------------- */
-export function Bai3View(props: EvidenceControlProps) {
+export function Bai3View() {
   return (
     <div className="space-y-16 md:space-y-20">
       <header className="space-y-5 pb-10 border-b border-white/10">
@@ -471,14 +479,20 @@ export function Bai3View(props: EvidenceControlProps) {
         </div>
       </section>
 
-      {/* Ảnh minh chứng bổ sung (tùy chọn) */}
+      {/* Minh chứng Bảng 3 cấp độ Prompt & đánh giá định lượng (cố định) */}
       <section className="space-y-6 pt-10 border-t border-white/10">
         <h3 className="font-instrument text-3xl text-white">
           Hình ảnh minh chứng (Bảng 3 cấp độ Prompt &amp; đánh giá định lượng)
         </h3>
-        <div className="max-w-2xl">
-          {BAI3_DATA.evidenceImages.map((img) => renderEvidenceSlot(img, props))}
-        </div>
+        <StaticEvidenceFigure
+          images={BAI3_DATA.evidenceImages.map((img) => ({
+            src: img.src ?? '',
+            alt: img.alt,
+          }))}
+          caption={BAI3_DATA.evidenceCaption}
+          lightCard
+          maxWidthClass="max-w-4xl"
+        />
       </section>
     </div>
   );
